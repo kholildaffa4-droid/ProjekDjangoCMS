@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load cms_tags menu_tags static %}
+
+{% block content %}
+<!-- Page Banner Header -->
+<div class="bg-primary bg-gradient text-white py-5">
+    <div class="container py-3">
+        <h1 class="fw-bold mb-2">{% page_attribute "title" %}</h1>
+        {% show_breadcrumb 0 "menu/breadcrumb.html" %}
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-3 col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+                <h6 class="fw-bold text-uppercase text-muted small mb-3 px-2">Menu Halaman</h6>
+                <ul class="nav flex-column nav-pills">
+                    {% show_menu 1 100 100 100 %}
+                </ul>
+            </div>
+
+            <!-- Widget Kontak Bantuan -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-light">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-headset text-primary me-2"></i>Butuh Bantuan?</h6>
+                <p class="small text-muted mb-3">Tim layanan informasi akademik kami siap membantu menjawab pertanyaan Anda.</p>
+                <a href="mailto:info@kampus.ac.id" class="btn btn-sm btn-primary rounded-pill w-100">Hubungi Kami</a>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-lg-9 col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                {% placeholder "page_content" or %}
+                <div class="mb-4">
+                    <h3 class="fw-bold text-dark">Selamat Datang di Halaman {% page_attribute "title" %}</h3>
+                    <p class="lead text-muted">
+                        Konten untuk halaman ini dapat diedit secara langsung menggunakan fitur CMS Toolbar di bagian atas.
+                    </p>
+                    <hr class="my-4">
+                    <p>
+                        Gunakan tombol <strong>Edit</strong> pada Toolbar Django CMS untuk menambahkan komponen teks terformat (Rich Text CKEditor), gambar, video, tabel, atau plugin interaktif lainnya.
+                    </p>
+                </div>
+                {% endplaceholder %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

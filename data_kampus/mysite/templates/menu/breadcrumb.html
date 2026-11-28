@@ -1,0 +1,13 @@
+{% load menu_tags %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/" class="text-decoration-none text-muted"><i class="bi bi-house-door"></i> Beranda</a></li>
+        {% for ancestor in ancestors %}
+            {% if forloop.last %}
+                <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">{{ ancestor.get_menu_title }}</li>
+            {% else %}
+                <li class="breadcrumb-item"><a href="{{ ancestor.get_absolute_url }}" class="text-decoration-none text-muted">{{ ancestor.get_menu_title }}</a></li>
+            {% endif %}
+        {% endfor %}
+    </ol>
+</nav>

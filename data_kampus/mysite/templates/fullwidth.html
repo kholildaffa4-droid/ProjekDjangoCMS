@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load cms_tags menu_tags static %}
+
+{% block content %}
+<!-- Full Width Header -->
+<div class="bg-primary bg-gradient text-white py-5">
+    <div class="container py-3">
+        <h1 class="fw-bold mb-2">{% page_attribute "title" %}</h1>
+        {% show_breadcrumb 0 "menu/breadcrumb.html" %}
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+        {% placeholder "fullwidth_content" or %}
+        <div>
+            <h3 class="fw-bold mb-3">Konten Halaman Penuh</h3>
+            <p class="lead text-muted">
+                Halaman ini menggunakan layout satu kolom penuh (Full Width Layout) yang cocok untuk data tabel besar, portofolio riset, peta kampus, atau galeri foto.
+            </p>
+        </div>
+        {% endplaceholder %}
+    </div>
+</div>
+{% endblock %}
